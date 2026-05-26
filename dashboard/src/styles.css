@@ -1,0 +1,195 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --panel: rgba(11, 25, 44, 0.88);
+  --panel-strong: #0c1b30;
+  --line: #1f4266;
+  --text: #e5f2ff;
+  --muted: #8ba4c7;
+  --cyan: #38bdf8;
+  --lime: #a3e635;
+  --rose: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 30rem),
+    radial-gradient(circle at bottom right, rgba(163, 230, 53, 0.16), transparent 28rem),
+    linear-gradient(135deg, #020617 0%, var(--bg) 48%, #0f172a 100%);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 28px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 320px);
+  gap: 28px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(42px, 8vw, 86px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+}
+
+.lead {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.selector,
+.cards article,
+.panel,
+.empty,
+.error {
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(18px);
+}
+
+.selector {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--panel);
+}
+
+.selector span,
+.cards span,
+.panel-title span {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+select {
+  width: 100%;
+  color: var(--text);
+  background: #081525;
+  border: 1px solid #2b557d;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cards article {
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+  padding: 20px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(12, 27, 48, 0.96), rgba(8, 21, 37, 0.78));
+}
+
+.cards article::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -42px;
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.cards strong {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -0.05em;
+}
+
+.panel,
+.empty,
+.error {
+  border-radius: 28px;
+  background: var(--panel);
+  padding: 24px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panel h2,
+.empty h2 {
+  margin: 0;
+}
+
+.error {
+  margin-bottom: 24px;
+  color: #fecdd3;
+  border-color: #9f1239;
+}
+
+.empty {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+canvas {
+  max-height: 420px;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 24px 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
