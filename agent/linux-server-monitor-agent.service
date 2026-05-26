@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux Server Monitor Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/linux-server-monitor/agent
+ExecStart=/usr/bin/python3 /opt/linux-server-monitor/agent/agent.py --config /etc/linux-server-monitor-agent.yaml
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
